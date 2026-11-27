@@ -124,7 +124,7 @@ The automation of the facultative underwriting process significantly reduces the
 1. **Clone the Repository:**
    Open Command Prompt or PowerShell and run the following command:
    ```bash
-   git clone https://github.com/Kanyi254/Insurance-quotation
+   git clone https://github.com/NgureGlo/Insurance_quotation_chatbot
    cd facultative-underwriting-automation
    ```
 
@@ -164,7 +164,7 @@ The automation of the facultative underwriting process significantly reduces the
 1. **Clone the Repository:**
    Open Terminal and run the following command:
    ```bash
-   git clone https://github.com/Kanyi254/Insurance-quotation
+   git clone https://github.com/NgureGlo/Insurance_quotation_chatbot
    cd facultative-underwriting-automation
    ```
 
@@ -204,7 +204,7 @@ The automation of the facultative underwriting process significantly reduces the
 1. **Clone the Repository:**
    Open a terminal window and run the following command:
    ```bash
-   git clone https://github.com/Kanyi254/Insurance-quotation
+   git clone https://github.com/NgureGlo/Insurance_quotation_chatbot
    cd facultative-underwriting-automation
    ```
 

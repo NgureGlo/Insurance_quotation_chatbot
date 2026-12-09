@@ -4,7 +4,8 @@ intents:
   - greet
   - mood_great
   - mood_unhappy
-  - request_insurance  
+  - request_insurance
+  - cancel_quotation
   - ask_business_profession
   - ask_name_reinsured
   - ask_name_broker
@@ -13,12 +14,11 @@ intents:
   - ask_number_qualified_assistants
   - ask_number_unqualified_assistants
   - ask_number_other_staff
-  - ask_indemnity_amount 
+  - ask_indemnity_amount
   - goodbye
-  - bot_challenge  
+  - bot_challenge
   - deny
   - affirm
-  
 
 
 entities:
@@ -33,52 +33,89 @@ entities:
   - indemnity_amount
 
 
+# Every form slot is filled from the user's reply to the question being asked,
+# and checked by validate_insurance_form in actions/actions.py.
 slots:
   business_profession:
     type: text
     mappings:
-      - type: from_entity
-        entity: business_profession
+      - type: from_text
+        not_intent: cancel_quotation
+        conditions:
+          - active_loop: insurance_form
+            requested_slot: business_profession
   name_reinsured:
     type: text
     mappings:
-      - type: from_entity
-        entity: name_reinsured
+      - type: from_text
+        not_intent: cancel_quotation
+        conditions:
+          - active_loop: insurance_form
+            requested_slot: name_reinsured
   name_broker:
     type: text
     mappings:
-      - type: from_entity
-        entity: name_broker
+      - type: from_text
+        not_intent: cancel_quotation
+        conditions:
+          - active_loop: insurance_form
+            requested_slot: name_broker
   name_insured:
     type: text
     mappings:
-      - type: from_entity
-        entity: name_insured
+      - type: from_text
+        not_intent: cancel_quotation
+        conditions:
+          - active_loop: insurance_form
+            requested_slot: name_insured
   number_partners_principal:
     type: float
     mappings:
-      - type: from_entity
-        entity: number_partners_principal
+      - type: from_text
+        not_intent: cancel_quotation
+        conditions:
+          - active_loop: insurance_form
+            requested_slot: number_partners_principal
   number_qualified_assistants:
     type: float
     mappings:
-      - type: from_entity
-        entity: number_qualified_assistants
+      - type: from_text
+        not_intent: cancel_quotation
+        conditions:
+          - active_loop: insurance_form
+            requested_slot: number_qualified_assistants
   number_unqualified_assistants:
     type: float
     mappings:
-      - type: from_entity
-        entity: number_unqualified_assistants
+      - type: from_text
+        not_intent: cancel_quotation
+        conditions:
+          - active_loop: insurance_form
+            requested_slot: number_unqualified_assistants
   number_other_staff:
     type: float
     mappings:
-      - type: from_entity
-        entity: number_other_staff
+      - type: from_text
+        not_intent: cancel_quotation
+        conditions:
+          - active_loop: insurance_form
+            requested_slot: number_other_staff
+  annual_fees:
+    type: float
+    mappings:
+      - type: from_text
+        not_intent: cancel_quotation
+        conditions:
+          - active_loop: insurance_form
+            requested_slot: annual_fees
   indemnity_amount:
     type: float
     mappings:
-      - type: from_entity
-        entity: indemnity_amount
+      - type: from_text
+        not_intent: cancel_quotation
+        conditions:
+          - active_loop: insurance_form
+            requested_slot: indemnity_amount
 
 
 forms:
@@ -92,11 +129,12 @@ forms:
       - number_qualified_assistants
       - number_unqualified_assistants
       - number_other_staff
+      - annual_fees
       - indemnity_amount
 
 responses:
   utter_greet:
-  - text: "Hello! How can I assist you today?"
+  - text: "Hello! How can I assist you today? Say 'new quotation' to start a Professional Indemnity quotation."
 
   utter_cheer_up:
   - text: "Here’s a little something to lift your spirits:"
@@ -132,8 +170,11 @@ responses:
   utter_ask_number_other_staff:
   - text: "How many other staff members are there?"
 
+  utter_ask_annual_fees:
+  - text: "What were the insured's gross annual fees (in KSh) for the last financial year?"
+
   utter_ask_indemnity_amount:
-  - text: "What is the indemnity amount you would like to claim?"
+  - text: "What limit of indemnity (in KSh) would you like?"
 
   utter_confirm_form:
   - text: "Thank you for filling out the form! Please wait as I generate a quote for you."
@@ -144,19 +185,29 @@ responses:
   utter_ask_anything_else:
   - text: "Is there anything else I can help you with?"
 
+  utter_how_can_i_help:
+  - text: "Sure. Say 'new quotation' to start another Professional Indemnity quotation."
+
+  utter_cancelled:
+  - text: "No problem, I have cancelled this quotation. Say 'new quotation' whenever you want to start again."
+
+  utter_default:
+  - text: "Sorry, I didn't understand that. You can say 'new quotation' to start a Professional Indemnity quotation."
+
   utter_i_am_sorry:
   - text: "I'm sorry to hear that. Is there anything else I can help you with?"
 
   utter_goodbye:
-  - text: "Goodbye! Have a wonderful day!"
+  - text: "Thank you for using QuoteEase. Goodbye! Choose 'New Quotation' any time to start another."
 
   utter_iamabot:
   - text: "I am a bot, powered by Rasa, here to help you with your insurance queries."
 
 
-
 actions:
   - action_generate_quote
+  - action_reset_quote
+  - validate_insurance_form
 
 
 session_config:

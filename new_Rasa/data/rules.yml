@@ -5,9 +5,9 @@ rules:
 - rule: Activate form
   steps:
   - intent: request_insurance
+  - action: action_reset_quote
   - action: insurance_form
   - active_loop: insurance_form
-
 
 - rule: Submit insurance form
   condition:
@@ -21,9 +21,37 @@ rules:
         - requested_slot: null
     # Actions to perform after form submission
     - action: utter_confirm_form
-    - action: utter_display_quote
     - action: action_generate_quote
     - action: utter_ask_anything_else
+
+- rule: Cancel the quotation while the form is active
+  condition:
+    - active_loop: insurance_form
+  steps:
+    - intent: cancel_quotation
+    - action: action_deactivate_loop
+    - active_loop: null
+    - slot_was_set:
+        - requested_slot: null
+    - action: action_reset_quote
+    - action: utter_cancelled
+
+- rule: Finish politely when the user needs nothing more
+  steps:
+  - action: utter_ask_anything_else
+  - intent: deny
+  - action: utter_goodbye
+
+- rule: Offer another quotation when the user wants more help
+  steps:
+  - action: utter_ask_anything_else
+  - intent: affirm
+  - action: utter_how_can_i_help
+
+- rule: Ask the user to rephrase when the intent is unclear
+  steps:
+  - intent: nlu_fallback
+  - action: utter_default
 
 - rule: Say goodbye anytime the user says goodbye
   steps:

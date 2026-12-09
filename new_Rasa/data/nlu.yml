@@ -29,6 +29,31 @@ nlu:
     - Please help me with an insurance policy
     - I’m looking to request insurance coverage
     - How do I request an insurance policy?
+    - new quotation
+    - start a new quotation
+    - I want a quotation
+    - quote
+    - get me a quote
+    - I need a professional indemnity quote
+    - start another quotation
+    - can I get a quotation for professional indemnity
+    - let's do a new quote
+    - begin a quotation
+
+- intent: cancel_quotation
+  examples: |
+    - cancel
+    - cancel the quotation
+    - cancel this quote
+    - stop
+    - stop the quotation
+    - start over
+    - never mind
+    - forget it
+    - I want to stop
+    - abort
+    - I don't want a quote anymore
+    - exit the form
 
 
 - intent: ask_business_profession
@@ -240,6 +265,7 @@ nlu:
     - [2](number_partners_principal) principal partners in the company
 
 
+
 - intent: ask_number_qualified_assistants
   examples: |
     - [5](number_qualified_assistants) qualified assistants
@@ -394,6 +420,10 @@ nlu:
     - of course
     - that sounds good
     - correct
+    - yes please
+    - yeah
+    - yep
+    - sure
 
 - intent: deny
   examples: |
@@ -404,6 +434,13 @@ nlu:
     - don't like that
     - no way
     - not really
+    - nope
+    - no thanks
+    - no thank you
+    - that's all
+    - nothing else
+    - that is all
+    - no, that's all
 
 - intent: goodbye
   examples: |

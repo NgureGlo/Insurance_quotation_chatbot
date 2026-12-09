@@ -71,6 +71,32 @@ The data is primarily structured information from the proposal form, and unstruc
 - **number_unqualified_assistants**: Number of unqualified assistants.
 - **number_other_staff**: Other staff in the business.
 - **indemnity_amount**: The amount the company wishes to be covered for in case of a claim.
+- **annual_fees**: The insured's gross annual fees (KSh) for the last financial year.
+
+---
+
+## **Premium calculation**
+Implemented in `new_Rasa/actions/rating.py` (unit tests in `new_Rasa/tests/test_rating.py`):
+
+- **A** = staff fees (KSh 3,600 / 3,000 / 2,000 / 1,000 per partner / qualified / unqualified / other staff) + annual fees × band rate.
+- **B** = A × limit-of-indemnity loading (100% up to 1M, rising to 365% at 60M).
+- **C** = B × profession factor (1.00 / 1.35 / 1.75).
+- **Basic premium** = A + B + C; **Total** = basic + 0.45% levies + KSh 40 stamp duty. Excess is 1% of the limit (minimum KSh 12,000).
+
+Assumptions to be confirmed by an underwriter: the lower end of each annual-fee band is used, a limit between listed limits takes the next higher loading, limits above KSh 60M are referred, and some professions (e.g. contractors) are declined. Quotes are non-binding drafts.
+
+---
+
+## **Running the web app**
+1. In `new_Rasa`, train the model and start both servers (two terminals):
+   ```powershell
+   ..\venv\Scripts\rasa.exe train --fixed-model-name chatbot
+   ..\venv\Scripts\rasa.exe run actions
+   ..\venv\Scripts\rasa.exe run --enable-api --cors "*" --model .\models\chatbot.tar.gz
+   ```
+2. In `frontend`, run `npm install` then `npm run dev`, and open the printed URL.
+3. The Rasa URL can be changed under Settings. Quotations and clients are stored in the browser (localStorage), not in a database.
+4. Tests: `cd new_Rasa; ..\venv\Scripts\python.exe -m unittest tests.test_rating` and `npm run lint` / `npm run build` in `frontend`.
 
 ---
 
@@ -125,38 +151,42 @@ The automation of the facultative underwriting process significantly reduces the
    Open Command Prompt or PowerShell and run the following command:
    ```bash
    git clone https://github.com/NgureGlo/Insurance_quotation_chatbot
-   cd facultative-underwriting-automation
+   cd Insurance_quotation_chatbot
    ```
 
 2. **Create a Virtual Environment:**
-   In the Command Prompt, run:
-   ```bash
-   python -m venv venv
+   Rasa 3.3 requires Python 3.9 for this setup. In PowerShell, run:
+   ```powershell
+   py -3.9 -m venv venv
    ```
 
-3. **Activate the Virtual Environment:**
-   ```bash
-   .\venv\Scripts\activate
+3. **Install Required Libraries:**
+   ```powershell
+   .\venv\Scripts\python.exe -m pip install -r requirements.txt
    ```
 
-4. **Install Required Libraries:**
-   Install dependencies listed in the `requirements.txt` file:
-   ```bash
-   pip install -r requirements.txt
+4. **Train a Compatible Model:**
+   From the repository root, run:
+   ```powershell
+   cd .\new_Rasa
+   $env:PYTHONUTF8 = "1"
+   ..\venv\Scripts\rasa.exe train --fixed-model-name chatbot
    ```
 
-5. **Start the Rasa Server (if using Rasa for chatbot):**
-   ```bash
-   rasa run
+5. **Start the Action Server:**
+   In the same terminal, run:
+   ```powershell
+   ..\venv\Scripts\rasa.exe run actions
    ```
 
-6. **Start the Flask App (if applicable):**
-   ```bash
-   flask run
+6. **Chat with the Bot:**
+   Open a second PowerShell terminal in the repository root:
+   ```powershell
+   cd .\new_Rasa
+   $env:PYTHONUTF8 = "1"
+   ..\venv\Scripts\rasa.exe shell --model .\models\chatbot.tar.gz --endpoints endpoints.yml
    ```
-
-7. **For Testing:**
-   Run any pre-configured unit tests or test scripts to ensure the system works as expected.
+   Type a message after the model loads. Press Ctrl+C to stop each server.
 
 ---
 

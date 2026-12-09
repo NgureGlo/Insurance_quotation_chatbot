@@ -89,3 +89,45 @@ stories:
       are you a bot?
     intent: bot_challenge
   - action: utter_iamabot
+
+- story: user declines more help after a quotation
+  steps:
+  - action: utter_ask_anything_else
+  - user: |
+      no
+    intent: deny
+  - action: utter_goodbye
+
+- story: user wants another quotation after a quotation
+  steps:
+  - action: utter_ask_anything_else
+  - user: |
+      yes please
+    intent: affirm
+  - action: utter_how_can_i_help
+
+- story: user starts a quotation
+  steps:
+  - user: |
+      new quotation
+    intent: request_insurance
+  - action: action_reset_quote
+  - action: insurance_form
+  - active_loop: insurance_form
+
+- story: user cancels a quotation in progress
+  steps:
+  - user: |
+      new quotation
+    intent: request_insurance
+  - action: action_reset_quote
+  - action: insurance_form
+  - active_loop: insurance_form
+  - user: |
+      cancel
+    intent: cancel_quotation
+  - action: action_deactivate_loop
+  - active_loop: null
+  - action: action_reset_quote
+  - action: utter_cancelled
+

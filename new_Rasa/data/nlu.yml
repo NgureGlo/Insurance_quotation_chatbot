@@ -337,6 +337,7 @@ nlu:
     - [3](number_unqualified_assistants) unqualified staff members
 
 
+
 - intent: ask_number_other_staff
   examples: |
     - [10](number_other_staff) other staff members
@@ -369,6 +370,7 @@ nlu:
     - [2](number_other_staff) other staff members
     - [24](number_other_staff) other team members
     - [3](number_other_staff) other staff members working here
+
 
 
 - intent: ask_indemnity_amount

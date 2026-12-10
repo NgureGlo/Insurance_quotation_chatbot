@@ -1,0 +1,7 @@
+action_endpoint:
+  url: ${ACTION_SERVER_URL}
+
+tracker_store:
+  type: SQL
+  dialect: postgresql
+  url: ${DATABASE_URL}

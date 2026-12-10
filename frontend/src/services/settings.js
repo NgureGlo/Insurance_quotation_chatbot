@@ -5,7 +5,7 @@ export const DEFAULT_SETTINGS = {
   userEmail: "",
   userRole: "Underwriting Team",
   companyName: "QuoteEase",
-  rasaUrl: "http://localhost:5005",
+  rasaUrl: import.meta.env.VITE_RASA_URL || "http://localhost:5005",
 };
 
 const store = createStore("quoteease.settings", DEFAULT_SETTINGS);
